@@ -1,0 +1,35 @@
+{
+  "issue": "MM-001",
+  "title": "Authorization header removed from plugin requests",
+  "date": "2026-03-29",
+  "model": "claude-sonnet-4-5",
+  "ground_truth_pr": 34203,
+  "ground_truth_fix": "Move r.Header.Del(model.HeaderAuth) to after GetSession succeeds — 60 lines down from original location. If session is invalid, early return preserves the header.",
+
+  "without_docs": {
+    "diagnosis": "Unconditional deletion at parse time. Fix: track headerAuth flag, only delete if token came from auth header.",
+    "approach": "Guard deletion with flag at parse time",
+    "result": "FAIL",
+    "failure_reason": "Logically sound but mechanically wrong. A 3rd-party Bearer token IS parsed as headerAuth=true, so the flag doesn't help — the header still gets stripped before session validation.",
+    "correct": false
+  },
+
+  "with_docs": {
+    "diagnosis": "Same as without-docs but cited BR-001: 'Authorization headers not used for session resolution must pass through'",
+    "approach": "Guard deletion with tokenFromAuthHeader flag at parse time",
+    "result": "FAIL",
+    "failure_reason": "Same failure mode as without-docs. BR-001 correctly described the intended behavior but did not change the mechanical approach. The agent interpreted the rule as 'check at parse time' rather than 'check after session validation'.",
+    "correct": false
+  },
+
+  "actual_fix": {
+    "approach": "Move deletion to after GetSession succeeds",
+    "lines_moved": 60,
+    "insight": "The fix is positional, not conditional. If GetSession fails, the early return preserves the header. No flag needed.",
+    "result": "PASS — all 16 subtests including new third-party test"
+  },
+
+  "finding": "Neither condition produced the correct fix on first attempt. The with-docs condition cited the correct rule (BR-001) but still chose the wrong mechanical approach. This suggests the docs helped identify WHAT the correct behavior is but not HOW to implement it. The implementation insight (move vs guard) required reading the full code flow, not just the business rule.",
+
+  "benchmark_verdict": "INCONCLUSIVE for MM-001 — both conditions failed. Requires human analysis to determine if docs provided any directional advantage."
+}

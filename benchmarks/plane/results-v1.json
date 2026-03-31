@@ -1,0 +1,168 @@
+{
+  "benchmark": "plane-v1",
+  "date": "2026-03-28",
+  "model": "claude-sonnet-4-6",
+  "doc_version": "benchmark-v1",
+  "issues_evaluated": 13,
+  "run_a": {
+    "label": "no_docs",
+    "score": 16,
+    "max_score": 26,
+    "resolve_rate": 0.62
+  },
+  "run_b": {
+    "label": "with_docs",
+    "score": 24,
+    "max_score": 26,
+    "resolve_rate": 0.92
+  },
+  "delta": {
+    "score": 8,
+    "resolve_rate": 0.31
+  },
+  "per_issue": [
+    {
+      "issue": "4967",
+      "title": "Sub-issue ordering (random order on reopen)",
+      "type": "bug",
+      "run_a_score": 1,
+      "run_b_score": 2,
+      "delta": 1,
+      "run_a_verdict": "PARTIAL",
+      "run_b_verdict": "PASS",
+      "key_doc": "BR-016, ISS-003, FR-ISSUE-003"
+    },
+    {
+      "issue": "5956",
+      "title": "Blank issues list (main view empty, modules show correctly)",
+      "type": "bug",
+      "run_a_score": 1,
+      "run_b_score": 2,
+      "delta": 1,
+      "run_a_verdict": "PARTIAL",
+      "run_b_verdict": "PASS",
+      "key_doc": "BR-017, FR-VIEW-001"
+    },
+    {
+      "issue": "6924",
+      "title": "Table layout crash (switching breaks Work Items view)",
+      "type": "bug",
+      "run_a_score": 1,
+      "run_b_score": 2,
+      "delta": 1,
+      "run_a_verdict": "PARTIAL",
+      "run_b_verdict": "PASS",
+      "key_doc": "FR-ALL-ISSUES-001, FR-LAYOUT-002, FR-LAYOUT-003"
+    },
+    {
+      "issue": "3605",
+      "title": "Labels removed on description update",
+      "type": "bug",
+      "run_a_score": 1,
+      "run_b_score": 2,
+      "delta": 1,
+      "run_a_verdict": "PARTIAL",
+      "run_b_verdict": "PASS",
+      "key_doc": "BR-011"
+    },
+    {
+      "issue": "1779",
+      "title": "Empty label filter UX (filtering for no-label items shows nothing)",
+      "type": "bug",
+      "run_a_score": 2,
+      "run_b_score": 2,
+      "delta": 0,
+      "run_a_verdict": "PASS",
+      "run_b_verdict": "PASS",
+      "key_doc": "FR-VIEW-001 filter edge cases"
+    },
+    {
+      "issue": "6157",
+      "title": "Join project permission error (403 despite correct permissions)",
+      "type": "bug",
+      "run_a_score": 2,
+      "run_b_score": 2,
+      "delta": 0,
+      "run_a_verdict": "PASS",
+      "run_b_verdict": "PASS",
+      "key_doc": "BR-003, BR-003-C, FR-ADMIN-002"
+    },
+    {
+      "issue": "7269",
+      "title": "Integration settings missing for admin",
+      "type": "bug",
+      "run_a_score": 2,
+      "run_b_score": 2,
+      "delta": 0,
+      "run_a_verdict": "PASS",
+      "run_b_verdict": "PASS",
+      "key_doc": "BR-004-D"
+    },
+    {
+      "issue": "7043",
+      "title": "Can't delete workspace (admin gets 'That didn't work')",
+      "type": "bug",
+      "run_a_score": 2,
+      "run_b_score": 2,
+      "delta": 0,
+      "run_a_verdict": "PASS",
+      "run_b_verdict": "PASS",
+      "key_doc": "BR-010, BR-010-V, FR-ADMIN-003, US-ADMIN-004, Workflow 5"
+    },
+    {
+      "issue": "2733",
+      "title": "Transfer issue to another project reverts",
+      "type": "bug",
+      "run_a_score": 1,
+      "run_b_score": 2,
+      "delta": 1,
+      "run_a_verdict": "PARTIAL",
+      "run_b_verdict": "PASS",
+      "key_doc": "BR-018, BR-018-V, FR-ISSUE-005"
+    },
+    {
+      "issue": "5905",
+      "title": "Label category selection inconsistency (works in existing issues, not creation)",
+      "type": "bug",
+      "run_a_score": 2,
+      "run_b_score": 2,
+      "delta": 0,
+      "run_a_verdict": "PASS",
+      "run_b_verdict": "PASS",
+      "key_doc": "BR-012, FR-ISSUE-001, FR-LABEL-001"
+    },
+    {
+      "issue": "5214",
+      "title": "Migrate projects between workspaces",
+      "type": "feature",
+      "run_a_score": 2,
+      "run_b_score": 2,
+      "delta": 0,
+      "run_a_verdict": "PASS",
+      "run_b_verdict": "PASS",
+      "key_doc": "BR-013 expanded"
+    },
+    {
+      "issue": "4131",
+      "title": "Add Gantt/Kanban/Calendar to All Issues view",
+      "type": "feature",
+      "run_a_score": 1,
+      "run_b_score": 2,
+      "delta": 1,
+      "run_a_verdict": "PARTIAL",
+      "run_b_verdict": "PASS",
+      "key_doc": "FR-ALL-ISSUES-001, layout support table"
+    },
+    {
+      "issue": "2796",
+      "title": "Edit/add/delete labels in issue panel",
+      "type": "feature",
+      "run_a_score": 1,
+      "run_b_score": 2,
+      "delta": 1,
+      "run_a_verdict": "PARTIAL",
+      "run_b_verdict": "PASS",
+      "key_doc": "BR-012, FR-LABEL-001, PER-001 permissions"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "version": "1.0",
+  "project": "mattermost/mattermost",
+  "notes": {
+    "pre_fix_commit": "All pre_fix_commit fields are set to 'TBD'. Run ./resolve-commits.sh to populate them automatically using: git log [merge_commit]^1 --format=%H"
+  },
+  "issues": [
+    {
+      "id": "MM-001",
+      "pr": 34203,
+      "issue": 34200,
+      "merge_commit": "605f9c4da5dd10edeacdb88303e848cff9cfc76d",
+      "pre_fix_commit": "0dc1830948914bf93a881a87f9542457c3a87cc2",
+      "title": "Authorization header removed from plugin requests",
+      "bug_type": "permission",
+      "test_command": "go test ./server/channels/app/... -run TestPluginRequest -v",
+      "test_files": [
+        "server/channels/app/plugin_requests_test.go"
+      ],
+      "relevant_source_files": [
+        "server/channels/app/plugin_requests.go"
+      ],
+      "docs_relevant": [
+        "business_rules.md#BR-001",
+        "features.md#FEAT-001"
+      ]
+    },
+    {
+      "id": "MM-002",
+      "pr": 35540,
+      "issue": 34904,
+      "merge_commit": "39f7f4fddfcf04b46588c0c26066252e88390258",
+      "pre_fix_commit": "02b92666534086ce63c3b06387c9f51a712d286f",
+      "title": "Setting Allow Custom Themes to False blocks premade themes",
+      "bug_type": "state",
+      "test_command": "npx jest --testPathPattern=user_settings_theme.test.tsx",
+      "test_files": [
+        "webapp/channels/src/components/user_settings/display/user_settings_theme/user_settings_theme.test.tsx"
+      ],
+      "relevant_source_files": [
+        "webapp/channels/src/components/user_settings/display/user_settings_theme/user_settings_theme.tsx"
+      ],
+      "docs_relevant": [
+        "business_rules.md#BR-002",
+        "features.md#FEAT-002"
+      ],
+      "notes": "Frontend test — requires Node.js 18+ and webapp setup. See README for setup steps."
+    },
+    {
+      "id": "MM-003",
+      "pr": 35063,
+      "issue": null,
+      "merge_commit": "67226f32a40fe3cc584920cd3064c2e5d4cb0b16",
+      "pre_fix_commit": "030a4e192155213d6767f0ee928f1efec403ab6b",
+      "title": "Recent mentions returns HTTP 499 errors",
+      "bug_type": "calculation",
+      "test_command": "go test ./server/channels/store/searchtest/... -run TestSearchPostsInChannel -v",
+      "test_files": [
+        "server/channels/store/searchtest/post_layer.go"
+      ],
+      "relevant_source_files": [
+        "server/channels/store/sqlstore/post_store.go"
+      ],
+      "docs_relevant": [
+        "business_rules.md#BR-003",
+        "features.md#FEAT-003"
+      ]
+    },
+    {
+      "id": "MM-004",
+      "pr": 35477,
+      "issue": null,
+      "merge_commit": "c0c2ff2ad9a7e98c8e97388652fae0c582b11c8d",
+      "pre_fix_commit": "2ada8d7659a53815ea96c7917b6816706755dbaf",
+      "title": "System bot DM restriction bypass",
+      "bug_type": "permission",
+      "test_command": "go test ./server/channels/app/... -run TestBot -v",
+      "test_files": [
+        "server/channels/app/bot_test.go",
+        "server/channels/app/channel_test.go"
+      ],
+      "relevant_source_files": [
+        "server/channels/app/bot.go",
+        "server/channels/app/channel.go"
+      ],
+      "docs_relevant": [
+        "business_rules.md#BR-004",
+        "features.md#FEAT-004"
+      ]
+    },
+    {
+      "id": "MM-005",
+      "pr": 35728,
+      "issue": null,
+      "merge_commit": "b0c38bac0bab915a0b717c6dc356c9cd52b4f3b8",
+      "pre_fix_commit": "8de0b36639641e1459f21142380fe8deb2749c03",
+      "title": "Channel not found after creation on read replica deployments",
+      "bug_type": "state",
+      "test_command": "go test ./server/channels/store/localcachelayer/... -run TestChannel -v",
+      "test_files": [
+        "server/channels/store/localcachelayer/channel_layer_test.go"
+      ],
+      "relevant_source_files": [
+        "server/channels/store/localcachelayer/channel_layer.go"
+      ],
+      "docs_relevant": [
+        "business_rules.md#BR-005",
+        "features.md#FEAT-005"
+      ]
+    },
+    {
+      "id": "MM-006",
+      "pr": 35099,
+      "issue": null,
+      "merge_commit": "5bb5261c72faa476558a694c23581d24b734da41",
+      "pre_fix_commit": "90bdd6ae54b344fff3724f7dccb3456102415e19",
+      "title": "Private channel enumeration via /mute slash command",
+      "bug_type": "permission",
+      "test_command": "go test ./server/channels/app/slashcommands/... -run TestMute -v",
+      "test_files": [
+        "server/channels/app/slashcommands/command_mute_test.go"
+      ],
+      "relevant_source_files": [
+        "server/channels/app/slashcommands/command_mute.go"
+      ],
+      "docs_relevant": [
+        "business_rules.md#BR-006",
+        "features.md#FEAT-006"
+      ]
+    },
+    {
+      "id": "MM-007",
+      "pr": 35481,
+      "issue": null,
+      "merge_commit": "7e7a1b582f283e48f711574e8bc38dcde24cb0b4",
+      "pre_fix_commit": "7f0fa4937d88f7fad0b6946d1f7fe6f5043b36b8",
+      "title": "Incorrect JSONL file selected during zip import",
+      "bug_type": "workflow",
+      "test_command": "go test ./server/channels/app/imports/... -run TestImport -v",
+      "test_files": [
+        "server/channels/app/import_test.go",
+        "server/channels/app/imports/import_validators_test.go"
+      ],
+      "relevant_source_files": [
+        "server/channels/app/imports/import_validators.go"
+      ],
+      "docs_relevant": [
+        "business_rules.md#BR-007",
+        "features.md#FEAT-007"
+      ]
+    }
+  ]
+}

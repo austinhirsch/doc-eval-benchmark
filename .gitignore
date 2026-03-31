@@ -1,0 +1,5 @@
+# Cloned benchmark repos — fetched at runtime via harness/setup.sh
+harness/repos/
+
+# Run artifacts
+harness/results/*.json
